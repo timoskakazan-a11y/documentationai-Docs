@@ -1,0 +1,150 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in Тимур.
+---
+
+## Changelog Overview
+
+Тимур releases updates regularly to enhance your documentation experience. Check this page for detailed release notes, including new features, bug fixes, and migration instructions. You receive notifications in your dashboard when new versions deploy.
+
+<Callout kind="info">
+  Enable auto-updates in your project settings to stay current without manual intervention.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-25" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added advanced search with full-text indexing across all documents
+- Introduced real-time collaboration for up to 10 editors per page
+- New version history with diff viewer and restore points
+
+## Improvements
+
+- Optimized page load times by 40% for large documentation spaces
+- Enhanced mobile responsiveness for better editing on tablets
+
+## Bug Fixes
+
+- Fixed markdown rendering issues with nested lists
+- Resolved sync delays during high-concurrency edits
+
+</Update>
+
+<Update label="2024-09-30" description="v1.1.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Streamlined sidebar navigation with drag-and-drop reordering
+- Added keyboard shortcuts for common actions like `Ctrl`+`S` to save
+
+## Bug Fixes
+
+- Corrected export to PDF failures for documents over 50 pages
+- Patched authentication token refresh loops in long sessions
+- Fixed image upload errors with unsupported formats
+
+</Update>
+
+<Update label="2024-08-15" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation editor with live preview
+- Project organization with folders and tags
+- Basic API for programmatic document access at `https://api.example.com/docs`
+
+## Breaking Changes
+
+- Updated config format from JSON to YAML (see migration guide below)
+
+## Initial Setup
+
+- Create your first space via the dashboard at `https://dashboard.example.com`
+
+</Update>
+
+## Migration Guide
+
+Upgrading from v1.0.0? Follow these steps to migrate your configuration seamlessly.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export all documents:
+
+````bash
+timur-cli export --project your-project-id > backup.json
+````
+
+  </Step>
+  <Step title="Update Configuration" icon="settings">
+
+    Convert your config:
+
+    <CodeGroup tabs="YAML,JSON">
+    ````yaml
+    # New YAML format
+    project:
+      name: "Your Project"
+      features:
+        - search
+        - collaboration
+    ````
+    ````json
+    {
+      "project": {
+        "name": "Your Project",
+        "features": ["search", "collaboration"]
+      }
+    }
+    ````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Run Migration" icon="play">
+
+    Execute the updater:
+
+````bash
+timur-cli migrate --from v1.0.0 --config new-config.yaml
+````
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+    Test your space at `https://dashboard.example.com/your-project`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  For custom setups, contact support via the help center.
+</Callout>
+
+## Upcoming Features
+
+<ExpandableGroup>
+  <Expandable title="AI-Powered Summaries" default-open="true">
+    Generate automatic summaries for long documents using natural language processing. Preview available in beta next month.
+  </Expandable>
+  <Expandable title="Custom Themes">
+    Full support for brand colors like `#3B82F6` and custom CSS variables.
+  </Expandable>
+</ExpandableGroup>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Submit Feedback" icon="message-circle" href="https://github.com/timur/docs/issues">
+    Share ideas for future releases.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Integrate Тимур with your tools.
+  </Card>
+  <Card title="Status Page" icon="activity" href="https://status.example.com">
+    Check live system status.
+  </Card>
+</Columns>

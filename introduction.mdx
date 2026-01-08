@@ -1,0 +1,106 @@
+---
+title: Introduction to Тимур
+description: Discover Тимур, your default documentation space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Тимур provides a centralized space for your project documentation. You create, organize, and collaborate on docs without scattered files or version conflicts. Use it to build comprehensive guides, API references, and changelogs that scale with your team.
+
+With intuitive MDX support, embed interactive components like tabs, steps, and code examples directly in your pages. Customize with your brand color `#3B82F6` for a professional look.
+
+## Key Benefits
+
+Тимур streamlines documentation workflows. Focus on content while the platform handles structure, search, and updates.
+
+<Columns cols={3}>
+  <Card title="Centralized Management" icon="database" href="/docs/management">
+    Store all docs in one place. Search across pages instantly.
+  </Card>
+  <Card title="Collaboration Tools" icon="users" href="/docs/collaboration">
+    Real-time edits and version history keep teams aligned.
+  </Card>
+  <Card title="Interactive Components" icon="code" href="/docs/components">
+    Embed `CodeGroup`, steps, and cards for engaging docs.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes. Follow these steps to create your first documentation page.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Sign up at `https://timur.example.com` and start a new documentation space.
+  </Step>
+  <Step title="Add Your First Page" icon="file-text">
+    Click "New Page" and select MDX format for rich content.
+  </Step>
+  <Step title="Embed Components" icon="puzzle">
+    Use components like `<Callout>` or `<Steps>` to enhance readability.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Set visibility and share the live URL with your team.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX Example">
+```mdx
+<Callout kind="info">
+  This is your first interactive element.
+</Callout>
+```
+
+```javascript
+// Embed code snippets
+const apiKey = `YOUR_API_KEY`;
+fetch(`https://api.example.com/docs`, {
+  headers: { Authorization: `Bearer ${apiKey}` }
+});
+```
+</CodeGroup>
+
+## Essential Navigation
+
+Jump to key sections quickly.
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Set up your first project in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure access for teams and integrations.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize your docs with advanced options.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Track updates and improvements.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Apply your brand consistently. Use the primary color `#3B82F6` for accents, buttons, and links.
+
+<Callout kind="tip">
+  CSS example: `button { background-color: #3B82F6; }`
+  
+  Test accessibility with tools ensuring contrast ratios `>4.5:1`.
+</Callout>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Integrate custom themes via CSS variables:
+  
+  ```
+  :root {
+    --brand-color: #3B82F6;
+  }
+  ```
+  
+  Override defaults in your space settings.
+</Expandable>
+
+<Callout kind="info">
+  Ready to dive deeper? Start with the [Quickstart](/quickstart) for hands-on setup.
+</Callout>

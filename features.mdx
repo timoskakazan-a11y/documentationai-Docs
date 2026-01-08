@@ -1,0 +1,130 @@
+---
+title: Core Features
+description: Explore the essential tools in Тимур for structuring, editing, and collaborating on your project documentation.
+---
+
+## Overview
+
+Тимур provides powerful tools to manage your project documentation efficiently. You organize content into hierarchies, edit with rich formatting, collaborate seamlessly, and search effortlessly. These core features help you create professional docs spaces tailored to your needs.
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with nested pages and custom hierarchies.
+  </Card>
+  <Card title="Editing & Formatting" icon="edit-3" href="#editing-formatting">
+    Use MDX for advanced editing and component-based formatting.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and co-edit docs with your team.
+  </Card>
+  <Card title="Search & Filtering" icon="search" href="#search-filtering">
+    Quickly find content with powerful search tools.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchies
+
+You structure documentation in Тимур using nested pages and sidebars. Create a logical hierarchy starting from top-level sections like "Introduction" down to detailed guides.
+
+```mermaid
+graph TD
+    A[Docs Home] --> B[Getting Started]
+    A --> C[Features]
+    B --> D[Quickstart]
+    B --> E[Installation]
+    C --> F[Core Features]
+    C --> G[Advanced]
+```
+
+This tree-like structure appears in the sidebar navigation. Customize it by editing `sidebar.json` or using the UI drag-and-drop interface.
+
+<Callout kind="tip">
+  Use short, descriptive page titles for better navigation. Limit hierarchies to 4 levels deep for usability.
+</Callout>
+
+## Editing and Formatting Capabilities
+
+Тимур supports MDX for rich editing. Write in Markdown with embedded JSX components for interactive docs.
+
+<Tabs>
+  <Tab title="Basic Markdown" icon="edit">
+    Standard formatting works out of the box:
+
+````markdown
+# Heading
+**Bold text**
+`Inline code`
+- List item
+````
+  </Tab>
+  <Tab title="MDX Components" icon="code">
+    Embed components like this:
+
+````jsx
+<Callout kind="info">
+  This is a callout.
+</Callout>
+````
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="YAML Frontmatter,Sidebar Config">
+```yaml
+---
+title: My Page
+description: Page summary
+---
+```
+
+````json
+{
+  "label": "Features",
+  "items": [
+    { "type": "doc", "path": "features/core" }
+  ]
+}
+````
+</CodeGroup>
+
+Preview changes live as you edit. Syntax highlighting supports 100+ languages.
+
+## Collaboration and Sharing Options
+
+Invite team members to collaborate in real-time. Set permissions for view, edit, or admin roles.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Go to Settings > Team. Enter email addresses.
+  </Step>
+  <Step title="Share Public Link" icon="share-2">
+    Toggle "Public Access" in page settings. Copy the shareable URL.
+  </Step>
+  <Step title="Review Changes" icon="git-pull-request">
+    Use version history to compare edits. Approve or revert as needed.
+  </Step>
+</Steps>
+
+Changes sync instantly. Export to PDF or HTML for external sharing.
+
+<Expandable title="Advanced Permissions" default-open="false">
+  Role-based access: Admins manage all, Editors handle content, Viewers read-only.
+</Expandable>
+
+## Search and Filtering Tools
+
+Тимур's search indexes all pages instantly. Filter by tags, sections, or full-text.
+
+| Feature | Description | Example Query |
+|---------|-------------|---------------|
+| Full-Text Search | Matches titles and content | `authentication` |
+| Tag Filter | Narrow by labels | `tag:api` |
+| Section Filter | Limit to area | `section:features` |
+| Advanced | Boolean operators | `auth AND api` |
+
+Press `<kbd>Ctrl</kbd>+<kbd>K</kbd>` (or `<kbd>Cmd</kbd>+<kbd>K</kbd> on Mac) to open search. Results highlight matches.
+
+<Callout kind="info">
+  Add tags via frontmatter: `tags: ["api", "guide"]` for better filtering.
+</Callout>
+
+These features make Тимур your go-to for scalable documentation. Start organizing your first space today.

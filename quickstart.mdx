@@ -1,0 +1,108 @@
+---
+title: Quickstart Guide
+description: Get started with Тимур by setting up your account and creating your first documentation space in under 5 minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Optional: Git installed for advanced project management
+</Callout>
+
+## Create Your Account
+
+Sign up for Тимур in just a few steps. This process takes less than 2 minutes.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a strong password, and verify your account via email link.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Accept terms and select your plan (free tier available for starters).
+  </Step>
+</Steps>
+
+## Initialize a New Documentation Project
+
+Once logged in, create your first documentation space.
+
+<Steps>
+  <Step title="Create New Space" icon="plus">
+    Click **New Space** in the dashboard and name it, e.g., `my-project-docs`.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Choose a template (e.g., "Open Source Docs") and set your brand color to `#3B82F6`.
+  </Step>
+  <Step title="Save and Access" icon="save">
+    Your space is ready at `https://docs.example.com/my-project-docs`.
+  </Step>
+</Steps>
+
+## Basic Interface Tour
+
+Familiarize yourself with the key areas of the Тимур interface.
+
+<Columns cols={3}>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Write and preview MDX content in real-time.
+  </Card>
+  <Card title="File Manager" icon="folder" href="#files">
+    Organize pages, assets, and components.
+  </Card>
+  <Card title="Publish" icon="globe" href="#publish">
+    Deploy changes with one click.
+  </Card>
+</Columns>
+
+## Upload Initial Documents
+
+Add your first content using web upload or CLI.
+
+<Tabs>
+  <Tab title="Web Upload" icon="upload">
+    <Steps>
+      <Step title="Drag and Drop">
+        In the File Manager, drag Markdown or MDX files into the root folder.
+      </Step>
+      <Step title="Edit Live">
+        Click any file to open the editor and customize.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="CLI Sync" icon="terminal">
+    Use the Тимур CLI for bulk uploads.
+    
+    <CodeGroup tabs="npm,npx">
+    ````bash
+    npm install -g @timur/cli
+    ````
+    ````bash
+    npx @timur/cli@latest init my-project-docs
+    timur upload ./docs/*
+    ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+After uploading, preview your site at the generated URL. Use the search bar to navigate large projects.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and webhooks.
+  </Card>
+  <Card title="Advanced Features" icon="sparkles" href="/configuration">
+    Customize themes and integrate with Git.
+  </Card>
+</Columns>
+
+Congratulations! You now have a live documentation site with Тимур. Explore the editor to add custom components and collaborate with your team.

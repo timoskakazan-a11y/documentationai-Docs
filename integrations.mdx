@@ -1,0 +1,172 @@
+---
+title: Integrations
+description: Learn how to connect Тимур with external tools and services to enhance your documentation workflow.
+---
+
+## Overview
+
+Тимур integrates seamlessly with popular third-party services to streamline your documentation processes. Connect to collaboration tools for notifications, embed docs in your websites, or export content to various formats. These integrations help you automate workflows and extend functionality without custom development.
+
+<Columns cols={3}>
+  <Card title="Slack & Teams" icon="message-circle" href="#">
+    Receive real-time notifications for doc updates and comments.
+  </Card>
+  <Card title="GitHub" icon="github" href="#">
+    Sync documentation with your repositories for version control.
+  </Card>
+  <Card title="Zapier" icon="zap" href="#">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+## Third-Party App Connections
+
+Start by navigating to your Тимур dashboard at `https://dashboard.example.com/settings/integrations`. Search for the app you want to connect, such as Slack or GitHub.
+
+<Callout kind="tip">
+  Authorize only necessary permissions during setup to maintain security.
+</Callout>
+
+Most connections use OAuth 2.0. After approval, Тимур generates a unique integration ID like `int_123abc456`.
+
+## Webhook Setup for Notifications
+
+Webhooks enable real-time updates from Тимур to your services. Configure them to trigger on events like page updates or new comments.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Go to `https://dashboard.example.com/settings/webhooks` and click "New Webhook".
+    
+    Enter your endpoint: `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Select Events" icon="zap">
+    Choose events such as `doc.updated` or `comment.created`.
+  </Step>
+  <Step title="Test & Save" icon="check-circle">
+    Send a test payload and verify receipt.
+  </Step>
+</Steps>
+
+Configure your server to handle incoming payloads:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/webhook', (req, res) => {
+    const event = req.headers['x-timur-event'];
+    const payload = req.body;
+    
+    if (event === 'doc.updated') {
+      console.log(`Doc ${payload.doc_id} updated`);
+    }
+    
+    res.status(200).send('OK');
+  });
+
+  app.listen(3000);
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.headers.get('X-Timur-Event')
+      payload = request.json
+      
+      if event == 'doc.updated':
+          print(f"Doc {payload['doc_id']} updated")
+      
+      return jsonify({'status': 'OK'}), 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+<ParamField header="X-Timur-Signature" param-type="string" required="true">
+  HMAC SHA-256 signature for payload verification using your webhook secret.
+</ParamField>
+
+<ParamField body="event" param-type="string" required="true">
+  Event name, e.g., `doc.updated`.
+</ParamField>
+
+## Embedding Documentation in Websites
+
+Embed Тимур pages directly into your site using iframes or JavaScript snippets for a seamless experience.
+
+<Tabs>
+  <Tab title="Iframe" icon="layout">
+    Use this for quick embeds:
+    
+    ```
+    <iframe
+      src="https://docs.example.com/your-space/page-slug?embed=true"
+      width="100%"
+      height="600"
+      frameborder="0">
+    </iframe>
+    ```
+    
+    Add `?theme=dark` for dark mode matching.
+  </Tab>
+  <Tab title="JavaScript SDK" icon="code">
+    For interactive embeds with custom events:
+    
+    ```html
+    <script src="https://cdn.example.com/timur-sdk.js"></script>
+    <div id="timur-embed"></div>
+    <script>
+      TimurEmbed.init({
+        container: '#timur-embed',
+        space: 'your-space-slug',
+        page: 'page-slug',
+        apiKey: 'YOUR_EMBED_API_KEY'
+      });
+    </script>
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Always sanitize embed parameters to prevent XSS risks.
+</Callout>
+
+## Exporting to Common Formats
+
+Export your documentation to PDF, Markdown, or HTML for sharing or archiving.
+
+<Expandable title="Advanced Export Options" default-open="false">
+  Use the API for bulk exports:
+  
+  ```bash
+  curl -X POST https://api.example.com/v1/exports \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "space": "your-space",
+      "format": "pdf",
+      "pages": ["page1", "page2"]
+    }'
+  ```
+</Expandable>
+
+| Format | Use Case | File Extension |
+|--------|----------|----------------|
+| PDF    | Printing, sharing | `.pdf`        |
+| Markdown | Git repos, CMS import | `.md`     |
+| HTML   | Static sites       | `.html`       |
+
+These integrations unlock powerful workflows. Start with webhooks for immediate notifications, then explore embeds for user-facing docs.
+
+```mermaid
+graph LR
+    A[Тимур Event] --> B[Webhook Trigger]
+    B --> C[External Service]
+    C --> D[Action: Notify/Sync]
+```
